@@ -1,0 +1,129 @@
+/* Clean, minimal reset for the app container */
+.app-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  width: 100%;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: #333;
+  background-color: #ffffff;
+  /* Explicit light background */
+}
+
+.calculator-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 320px;
+  padding: 0 20px;
+}
+
+.title {
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #888;
+  margin-bottom: 2rem;
+  font-weight: 500;
+}
+
+.minimal-input {
+  width: 100%;
+  border: none;
+  border-bottom: 2px solid #eee;
+  padding: 10px 0;
+  font-size: 2rem;
+  text-align: center;
+  outline: none;
+  background: transparent;
+  color: #333;
+  transition: border-color 0.3s ease;
+  font-weight: 300;
+}
+
+.minimal-input:focus {
+  border-bottom-color: #333;
+}
+
+.minimal-input::placeholder {
+  color: #ddd;
+  font-weight: 300;
+}
+
+/* Chrome, Safari, Edge, Opera - hide spin buttons */
+.minimal-input::-webkit-outer-spin-button,
+.minimal-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+.minimal-input[type=number] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.result-display {
+  margin-top: 3rem;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.4s ease;
+}
+
+.result-display.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.label {
+  display: block;
+  font-size: 0.75rem;
+  color: #aaa;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.value {
+  font-size: 4rem;
+  font-weight: 700;
+  color: #333;
+  line-height: 1;
+}
+
+/* Dark mode handling if system preference is dark */
+@media (prefers-color-scheme: dark) {
+  .app-container {
+    color: #eee;
+    background-color: #1a1a1a;
+    /* Explicit dark background */
+  }
+
+  .minimal-input {
+    color: #fff;
+    border-bottom-color: #444;
+  }
+
+  .minimal-input:focus {
+    border-bottom-color: #fff;
+  }
+
+  .minimal-input::placeholder {
+    color: #555;
+  }
+
+  .title {
+    color: #666;
+  }
+
+  .value {
+    color: #fff;
+  }
+
+  .label {
+    color: #666;
+  }
+}
